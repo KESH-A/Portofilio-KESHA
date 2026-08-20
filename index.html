@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth" >
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title >Kesha — Full-Stack Developer</title>
+    <script src="tailwind.js"></script>
+    <link rel="stylesheet"  href="style.css">
+    <link rel="icon" type="image/x-icon"  href="icons/favicon-16x16.png">
+    <meta name="description" content="Portfolio of Kesha, a full-stack developer specializing in React, Python, and modern web applications." />
+    <meta property="og:title" content="Kesha | Full-Stack Developer" />
+    <meta property="og:description" content="Explore my projects, skill stack, and software development work." />
+    <meta property="og:image" content="Profile.jpg" />
+    <meta property="og:type" content="website" />
+</head>
+
+<body class="min-h-screen bg-gradient-to-br from-slate-900 via-indigo-950 to-slate-900 text-white flex flex-col items-center p-4 md:p-8">
+
+  <button
+   id="ScrollToTop"
+   onclick="window.scrollTo({top:0,behavior:'smooth'})"
+   class="fixed bottom-8 right-8 z-50 p-3 rounded-full bg-cyan-900 text-slate-900 shadow-lg cursor-pointer transition-all duration-500 ease-in-out  opacity-0 translate-y-10  pointer-events-none hover:scale-110"
+   aria-label="Scroll to top"
+  >
+    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 10l7-7m0 0l7 7m-7-7v18" />
+    </svg>
+  </button>
+
+    <header class="w-full max-w-4xl flex justify-center pt-6 px-2 sm:px-4">
+        <nav class="w-full min-h-16 px-4 sm:px-8 py-3 rounded-2xl flex items-center justify-center bg-white/10 backdrop-blur-md border border-white/20 shadow-xl">
+            <ul class="flex flex-wrap items-center justify-center gap-x-6 gap-y-2 sm:gap-x-10 md:gap-x-20 font-semibold text-sm sm:text-base">
+              <a href="#Me">
+                <li class="hover:text-[#CCFF00] transition cursor-pointer">About Me</li>
+              </a>
+              <a href="#Skills">
+                <li class="hover:text-[#CCFF00] transition cursor-pointer">My Skills</li>
+              </a>
+              <a href="#Projects">
+                <li class="hover:text-[#CCFF00] transition cursor-pointer">My Projects</li>
+              </a>
+              <a href="#Footer">
+                <li class="hover:text-[#CCFF00] transition cursor-pointer">Contact Me</li>
+              </a>
+            </ul>
+        </nav>
+    </header>
+
+    <section class="min-h-[85vh] w-full max-w-6xl mx-auto flex items-center justify-center px-2 sm:px-6 py-12">
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-12 items-center w-full">
+        <div class="flex flex-col items-center md:items-start text-center md:text-left order-2 md:order-1">
+          <h1 id="Me"  class="text-3xl sm:text-4xl md:text-6xl font-extrabold text-white mb-4">
+            Hello, I'm <span class="text-indigo-400">Kerem</span>
+          </h1>
+          <h2 class="text-xl sm:text-2xl md:text-3xl font-bold text-gray-300 mb-6 h-10 flex items-center">
+            I am a <span id="changing-text" class="text-[#CCFF00] ml-2 border-r-2 border-[#CCFF00] pr-1">Developer</span>
+          </h2>
+          <p class="text-gray-400 text-base sm:text-lg max-w-lg mb-8 leading-relaxed">
+            I am a passionate developer with experience in web development and design. Explore my projects and skills below.
+          </p>
+        </div>
+
+        <div class="flex justify-center items-center order-1 md:order-2">
+          <div class="flex flex-col items-center gap-6">
+            <div class="relative p-2 rounded-full bg-gradient-to-tr from-indigo-500 via-purple-500 to-[#CCFF00] shadow-2xl">
+              <div class="w-48 h-48 sm:w-64 sm:h-64 md:w-80 md:h-80 rounded-full overflow-hidden border-4 border-slate-900 bg-slate-800 flex justify-center items-center">
+                <img
+                  id="avatar"
+                  src="Profile.jpg"
+                  alt="Profile"
+                  class="w-full h-full object-cover rounded-full cursor-pointer hover:scale-105 transition-transform"
+                  style="view-transition-name: profile-avatar;">
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div id="profile-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/90 backdrop-blur-md transition-all p-4">
+      <button id="close-modal" class="absolute top-4 right-4 sm:top-6 sm:right-6 text-white text-3xl font-bold cursor-pointer hover:opacity-70">&times;</button>
+      <div class="flex flex-col items-center gap-6 p-4 w-full max-w-md">
+        <div class="relative p-2 rounded-2xl bg-gradient-to-tr from-indigo-500 via-purple-500 to-[#CCFF00] shadow-2xl">
+          <img
+            id="modal-avatar"
+            src="Profile.jpg"
+            alt="Profile Large"
+            class="w-64 h-64 sm:w-80 sm:h-80 md:w-96 md:h-96 object-cover rounded-xl shadow-2xl">
+        </div>
+        <div class="flex flex-wrap gap-3 sm:gap-4 justify-center mt-2 animate-scale-up">
+          <a href="https://github.com" target="_blank" class="px-5 py-3 sm:px-6 bg-slate-800 hover:bg-slate-700 text-white rounded-xl text-sm sm:text-base font-semibold transition shadow-lg hover:scale-105">GitHub</a>
+          <a href="https://t.me" target="_blank" class="px-5 py-3 sm:px-6 bg-sky-600 hover:bg-sky-500 text-white rounded-xl text-sm sm:text-base font-semibold transition shadow-lg hover:scale-105">Telegram</a>
+          <a href="mailto:email@example.com" class="px-5 py-3 sm:px-6 bg-emerald-600 hover:bg-emerald-500 text-white rounded-xl text-sm sm:text-base font-semibold transition shadow-lg hover:scale-105">Email</a>
+        </div>
+      </div>
+    </div>
+
+    <section id="Skills"  class="py-16 md:py-20 w-full mx-auto flex flex-col gap-12 md:gap-20 items-center justify-center px-2 sm:px-4">
+      <h1 class="text-3xl sm:text-4xl md:text-5xl font-bold">My Skills</h1>
+      <div class="w-full max-w-6xl grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-3 gap-4 sm:gap-6  justify-items-centerr">
+        <button class="focus:outline-none">
+          <img src="icons/react.svg" alt="Skill 1" class="w-full max-w-[250px] aspect-square object-cover rounded-xl border-2 border-transparent hover:border-cyan-500 hover:scale-105 transition duration-500" />
+        </button>
+        <button class="focus:outline-none">
+          <img src="icons/tailwindcss.svg" alt="Skill 2" class="w-full max-w-[250px] aspect-square object-cover rounded-xl border-2 border-transparent hover:border-cyan-500 hover:scale-105 transition duration-500" />
+        </button>
+        <button class="focus:outline-none">
+          <img src="icons/python.svg" alt="Skill 3" class="w-full max-w-[250px] aspect-square object-cover rounded-xl border-2 border-transparent hover:border-cyan-500 hover:scale-105 transition duration-500" />
+        </button>
+        <button class="focus:outline-none">
+          <img src="icons/mysql.svg" alt="Skill 4" class="w-full max-w-[250px] aspect-square object-cover rounded-xl border-2 border-transparent hover:border-cyan-500 hover:scale-105 transition duration-500" />
+        </button>
+        <button class="focus:outline-none">
+          <img src="icons/javascript.svg" alt="Skill 5" class="w-full max-w-[250px] aspect-square object-cover rounded-xl border-2 border-transparent hover:border-cyan-500 hover:scale-105 transition duration-500" />
+        </button>
+        <button class="focus:outline-none">
+          <img src="icons/html.svg" alt="Skill 6" class="w-full max-w-[250px] aspect-square object-cover rounded-xl border-2 border-transparent hover:border-cyan-500 hover:scale-105 transition duration-500" />
+        </button>
+        <button class="focus:outline-none">
+          <img src="icons/django.svg" alt="Skill 7" class="w-full max-w-[250px] aspect-square object-cover rounded-xl border-2 border-transparent hover:border-cyan-500 hover:scale-105 transition duration-500" />
+        </button>
+        <button class="focus:outline-none">
+          <img src="icons/css.svg" alt="Skill 8" class="w-full max-w-[250px] aspect-square object-cover rounded-xl border-2 border-transparent hover:border-cyan-500 hover:scale-105 transition duration-500" />
+        </button>
+        <button class="focus:outline-none self-center">
+          <img src="icons/cplusplus.svg" alt="Skill 9" class="w-full max-w-[250px] aspect-square object-cover rounded-xl border-2 border-transparent hover:border-cyan-500 hover:scale-105 transition duration-500" />
+        </button>
+      </div>
+    </section>
+
+    <section id="Projects" class="min-h-screen w-full max-w-6xl mx-auto py-16 md:py-20 px-2 sm:px-4 flex flex-col gap-16 md:gap-20 items-center">
+      <div class="text-center">
+        <h1 class="text-3xl sm:text-4xl md:text-5xl font-bold">My Projects</h1>
+      </div>
+
+      <div class="w-full flex flex-col gap-16 md:gap-40">
+        <article class="flex flex-col md:flex-row gap-6 md:gap-10 items-center text-start">
+          <img id="pavatar" src="cafe.png" alt="Project 1" class="w-full max-w-[400px] aspect-square object-cover shrink-0 rounded-2xl cursor-pointer"
+          style="view-transition-name: profile-avatar;">
+          <div class="flex flex-col items-start text-start gap-4 md:gap-10">
+            <h1 class="text-xl sm:text-2xl font-bold">Cafe Menu</h1>
+            <p class="text-sm sm:text-base">A sleek digital menu application designed for cafes and restaurants. Built with React and Tailwind CSS, featuring smooth product detail modals, image fallback mechanics, dark mode aesthetics, and a responsive layout tailored for mobile devices.</p>
+          </div>
+        </article>
+
+        <article class="flex flex-col md:flex-row-reverse gap-6 md:gap-10 items-center text-start">
+          <img id="pavatar" src="Profile.jpg" alt="Project 2" class="w-full max-w-[400px] aspect-square object-cover shrink-0 rounded-2xl cursor-pointer"
+          style="view-transition-name: profile-avatar;">
+          <div class="flex flex-col items-start text-start gap-4 md:gap-10">
+            <h1 class="text-xl sm:text-2xl font-bold">Project 2</h1>
+            <p class="text-sm sm:text-base">Coming Soon</p>
+          </div>
+        </article>
+
+        <article class="flex flex-col md:flex-row gap-6 md:gap-10 items-center text-start">
+          <img id="pavatar" src="Profile.jpg" alt="Project 3" class="w-full max-w-[400px] aspect-square object-cover shrink-0 rounded-2xl cursor-pointer"
+          style="view-transition-name: profile-avatar;">
+          <div class="flex flex-col items-start text-start gap-4 md:gap-10">
+            <h1 class="text-xl sm:text-2xl font-bold">Project 3</h1>
+            <p class="text-sm sm:text-base">Coming Soon</p>
+          </div>
+        </article>
+
+        <article class="flex flex-col md:flex-row-reverse gap-6 md:gap-10 items-center text-start">
+          <img id="pavatar" src="Profile.jpg" alt="Project 4" class="w-full max-w-[400px] aspect-square object-cover shrink-0 rounded-2xl cursor-pointer"
+          style="view-transition-name: profile-avatar;">
+          <div class="flex flex-col items-start text-start gap-4 md:gap-10">
+            <h1 class="text-xl sm:text-2xl font-bold">Project 4</h1>
+            <p class="text-sm sm:text-base">Coming Soon</p>
+          </div>
+        </article>
+
+        <div id="project-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/90 backdrop-blur-md transition-all p-4">
+          <button id="pclose-modal" class="absolute top-4 right-4 sm:top-6 sm:right-6 text-white text-3xl font-bold cursor-pointer hover:opacity-70">&times;</button>
+          <div class="flex flex-col items-center gap-6 p-4 w-full max-w-md">
+          <div class="relative p-2 rounded-2xl bg-gradient-to-tr from-indigo-500 via-purple-500 to-[#CCFF00] shadow-2xl">
+            <img
+              id="modal-project"
+              src="cafe.png"
+              alt="Profile Large"
+              class="w-64 h-64 sm:w-80 sm:h-80 md:w-96 md:h-96 object-cover rounded-xl shadow-2xl transition-all duration-700">
+          </div>
+        <div class="flex flex-col gap-3 sm:gap-4 items-center justify-center mt-2 animate-scale-up">
+          <h1 class="text-xl sm:text-2xl font-bold">Cafe Menu</h1>
+          <a href="https://coords-cafe-menu.vercel.app/" target="_blank" class="px-5 py-3 sm:px-6 bg-slate-800 hover:bg-slate-700 text-white rounded-xl text-sm sm:text-base font-semibold transition shadow-lg hover:scale-105 bg-gradient-to-tr from-indigo-500 via-purple-500 ">Go To Demo</a>
+        </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <footer id="Footer"  class="w-full border-t border-slate-800 py-10 px-4 mt-20">
+      <div class="max-w-6xl mx-auto flex flex-col md:flex-row justify-between items-center gap-6">
+        <div class="flex flex-col gap-1 text-center md:text-start">
+          <p class="text-gray-400 text-sm">© 2026 Kesha. All rights reserved.</p>
+          <p class="text-gray-500 text-xs">Built with HTML, Tailwind CSS & JS</p>
+        </div>
+
+        <div class="flex items-center gap-4 sm:gap-6">
+          <a href="https://github.com" target="_blank" class="px-4 py-2 bg-slate-800 hover:bg-slate-700 rounded-xl transition text-sm">GitHub</a>
+          <a href="https://t.me" target="_blank" class="px-4 py-2 bg-slate-800 hover:bg-slate-700 rounded-xl transition text-sm">Telegram</a>
+          <a href="" target="_blank" class="px-4 py-2 bg-slate-800 hover:bg-slate-700 rounded-xl transition text-sm">Gmail</a>
+        </div>
+      </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
