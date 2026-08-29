@@ -28,11 +28,8 @@ function typeEffect(targetElement) {
 }
 
 document.addEventListener("DOMContentLoaded", () => {
-  // --- Typing effect ---
   const targetElement = document.getElementById("changing-text");
   if (targetElement) {
-    // Respect reduced-motion users: show the first word statically instead
-    // of running the animation forever.
     const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     if (prefersReducedMotion) {
       targetElement.textContent = words[0];
@@ -41,7 +38,6 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   }
 
-  
   const avatar = document.getElementById('avatar');
   const modalAvatar = document.getElementById('modal-avatar');
   const modal = document.getElementById('profile-modal');
@@ -60,7 +56,6 @@ document.addEventListener("DOMContentLoaded", () => {
       if (e.target === modal) closeModalFunc();
     });
 
-    // Close on Escape for keyboard users
     document.addEventListener('keydown', (e) => {
       if (e.key === 'Escape' && !modal.classList.contains('hidden')) {
         closeModalFunc();
@@ -95,25 +90,21 @@ document.addEventListener("DOMContentLoaded", () => {
       modal.classList.remove('flex');
       modal.classList.add('hidden');
 
-
       avatar.style.viewTransitionName = 'profile-avatar';
       modalAvatar.style.viewTransitionName = 'none';
     });
   }
-});
 
-
-
-
-
-  const pavatar = document.getElementById('pavatar');
+  const projectImages = document.querySelectorAll('.project-image');
   const modalProject = document.getElementById('modal-project');
   const pmodal = document.getElementById('project-modal');
   const pcloseModalBtn = document.getElementById('pclose-modal');
+  const modalProjectTitle = document.getElementById('modal-project-title');
+  const modalProjectLink = document.getElementById('modal-project-link');
 
-  if (pavatar) {
-    pavatar.addEventListener('click', popenModal);
-  }
+  projectImages.forEach((img) => {
+    img.addEventListener('click', () => popenModal(img));
+  });
 
   if (pcloseModalBtn) {
     pcloseModalBtn.addEventListener('click', pcloseModalFunc);
@@ -124,7 +115,6 @@ document.addEventListener("DOMContentLoaded", () => {
       if (e.target === pmodal) pcloseModalFunc();
     });
 
-    
     document.addEventListener('keydown', (e) => {
       if (e.key === 'Escape' && !pmodal.classList.contains('hidden')) {
         pcloseModalFunc();
@@ -132,19 +122,34 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
-  function popenModal() {
+  function popenModal(img) {
+    const title = img.dataset.title || '';
+    const demoUrl = img.dataset.demo || '';
+    const src = img.getAttribute('src');
+
+    modalProjectTitle.textContent = title;
+
+    if (demoUrl) {
+      modalProjectLink.href = demoUrl;
+      modalProjectLink.classList.remove('hidden');
+    } else {
+      modalProjectLink.classList.add('hidden');
+    }
+
     if (!document.startViewTransition) {
+      modalProject.src = src;
       pmodal.classList.remove('hidden');
       pmodal.classList.add('flex');
       return;
     }
 
     document.startViewTransition(() => {
+      modalProject.src = src;
       pmodal.classList.remove('hidden');
       pmodal.classList.add('flex');
 
-      pavatar.style.viewTransitionName = 'none';
-      modalProject.style.viewTransitionName = 'profile-avatar';
+      img.style.viewTransitionName = 'none';
+      modalProject.style.viewTransitionName = 'project-avatar';
     });
   }
 
@@ -159,15 +164,13 @@ document.addEventListener("DOMContentLoaded", () => {
       pmodal.classList.remove('flex');
       pmodal.classList.add('hidden');
 
-
-      pavatar.style.viewTransitionName = 'profile-avatar';
+      projectImages.forEach((img) => {
+        img.style.viewTransitionName = 'none';
+      });
       modalProject.style.viewTransitionName = 'none';
     });
   }
-
-
-
-
+});
 
 const scrollTopBtn = document.getElementById('ScrollToTop');
 
